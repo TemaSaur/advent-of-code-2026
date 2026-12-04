@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"slices"
+	"strings"
 )
 
 func countUnique(code string) int {
@@ -53,13 +54,10 @@ func solveOne(code string) int {
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 
-	sum := 0
+	sb := strings.Builder{}
 	for scanner.Scan() {
-		code := scanner.Text()
-
-		res := solveOne(code)
-		sum += res
-		fmt.Println(res)
+		sb.WriteString(scanner.Text())
 	}
-	fmt.Println(sum)
+
+	fmt.Println(solveOne(sb.String()))
 }
