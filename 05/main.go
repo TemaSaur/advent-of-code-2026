@@ -90,6 +90,13 @@ func apply(x int, funs []func(int) int, set map[int]int, steps int) {
 	}
 	for _, fun := range funs {
 		res := fun(x)
+		if res >= 10000 {
+			continue
+		}
+		_, ok := set[res]
+		if ok {
+			continue
+		}
 		set[res] = res
 		apply(res, funs, set, steps-1)
 	}
@@ -106,13 +113,11 @@ func main() {
 		funs = append(funs, getTokenFunc(token))
 	}
 
-	set := map[int]int{0: 0}
+	set := map[int]int{}
 
-	apply(0, funs, set, 3)
+	apply(0, funs, set, 10000000)
 
 	values := slices.Sorted(maps.Keys(set))
-
-	fmt.Println(funs)
 
 	sum := 0
 	for _, x := range values {
